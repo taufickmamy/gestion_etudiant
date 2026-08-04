@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body class="login-page">
     <div class="login-container">
-        <h1>Gestion des Étudiants</h1>
+        <h1><a href="../index.php" style="color:inherit; text-decoration:none;">Gestion des Étudiants</a></h1>
         <form method="POST" class="login-form">
             <h2>Connexion</h2>
             <?php if ($error): ?>

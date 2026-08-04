@@ -52,6 +52,7 @@ $students = $stmt->fetchAll();
     <nav class="navbar">
         <div class="nav-brand">Gestion des Étudiants</div>
         <div class="nav-links">
+            <a href="../index.php">Accueil</a>
             <a href="../dashboard.php">Tableau de bord</a>
             <a href="index.php" class="active">Étudiants</a>
             <a href="../export/export.php">Export</a>

@@ -26,6 +26,7 @@ $recentStudents = $db->query('SELECT * FROM students ORDER BY created_at DESC LI
     <nav class="navbar">
         <div class="nav-brand">Gestion des Étudiants</div>
         <div class="nav-links">
+            <a href="index.php">Accueil</a>
             <a href="dashboard.php" class="active">Tableau de bord</a>
             <a href="students/index.php">Étudiants</a>
             <a href="export/export.php">Export</a>

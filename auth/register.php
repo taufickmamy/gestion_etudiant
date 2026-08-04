@@ -19,8 +19,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Veuillez remplir tous les champs.';
     } elseif (strlen($username) < 3) {
         $error = "Le nom d'utilisateur doit contenir au moins 3 caractères.";
-    } elseif (strlen($password) < 6) {
-        $error = 'Le mot de passe doit contenir au moins 6 caractères.';
+    } elseif (strlen($password) < 8) {
+        $error = 'Le mot de passe doit contenir au moins 8 caractères.';
+    } elseif (!preg_match('/[A-Z]/', $password) || !preg_match('/[a-z]/', $password) || !preg_match('/[0-9]/', $password)) {
+        $error = 'Le mot de passe doit contenir au moins une majuscule, une minuscule et un chiffre.';
     } elseif ($password !== $confirm_password) {
         $error = 'Les mots de passe ne correspondent pas.';
     } else {
@@ -49,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body class="login-page">
     <div class="login-container">
-        <h1>Gestion des Étudiants</h1>
+        <h1><a href="../index.php" style="color:inherit; text-decoration:none;">Gestion des Étudiants</a></h1>
         <form method="POST" class="login-form">
             <h2>Inscription</h2>
             <?php if ($error): ?>
@@ -64,7 +66,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             <div class="form-group">
                 <label for="password">Mot de passe</label>
-                <input type="password" id="password" name="password" required>
+                <input type="password" id="password" name="password" minlength="8" required>
+                <small style="color:#8b90b5; display:block; margin-top:6px; font-size:12px;">
+                    Au moins 8 caractères, avec une majuscule, une minuscule et un chiffre.
+                </small>
             </div>
             <div class="form-group">
                 <label for="confirm_password">Confirmer le mot de passe</label>
